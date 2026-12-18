@@ -136,6 +136,8 @@ http :8000/teapot/anything X-Brew:coffee        # 418 I'm a teapot ☕
 http :8001/ | grep cafezinho                    # plugin is enabled on the node
 ```
 
+**Port 8000/8001 already in use?** (e.g. another Kong running) Use other ports: `PROXY_PORT=18000 ADMIN_PORT=18001 make up smoke` (pass the same variables to `make smoke`/`make down`).
+
 Edit the Lua code, then `make restart` to reload. Stop everything with `make down`.
 
 The playground uses `kong/kong-gateway:3.16` by default. Pick another version with `KONG_VERSION=3.10 make up`. Without a license the image runs in free mode, which is enough for custom plugins.

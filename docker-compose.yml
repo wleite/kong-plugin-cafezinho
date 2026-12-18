@@ -26,8 +26,8 @@ services:
       - ./kong/plugins/cafezinho:/usr/local/share/lua/5.1/kong/plugins/cafezinho:ro
       - ./examples/kong.yml:/kong/declarative/kong.yml:ro
     ports:
-      - "8000:8000"   # proxy
-      - "8001:8001"   # Admin API (read-only in DB-less mode)
+      - "${PROXY_PORT:-8000}:8000"   # proxy  (override: PROXY_PORT=18000 make up)
+      - "${ADMIN_PORT:-8001}:8001"   # Admin API, read-only in DB-less (override: ADMIN_PORT=18001)
     healthcheck:
       test: ["CMD", "kong", "health"]
       interval: 5s

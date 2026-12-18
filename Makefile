@@ -1,6 +1,8 @@
 # Shortcuts for the study workflow. Run `make help` to list them.
 KONG_VERSION ?= 3.16
-export KONG_VERSION
+PROXY_PORT ?= 8000
+ADMIN_PORT ?= 8001
+export KONG_VERSION PROXY_PORT ADMIN_PORT
 
 .DEFAULT_GOAL := help
 .PHONY: help up down restart logs smoke test lint pongo-shell pongo-down image
@@ -22,7 +24,7 @@ logs: ## Follow Kong logs
 	docker compose logs -f kong
 
 smoke: ## Run the HTTPie smoke test against the playground
-	./scripts/smoke-test.sh
+	PROXY=localhost:$(PROXY_PORT) ADMIN=localhost:$(ADMIN_PORT) ./scripts/smoke-test.sh
 
 test: ## Run the automated tests with Pongo (schema + integration)
 	pongo run
