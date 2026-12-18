@@ -1,0 +1,35 @@
+# Local playground: Kong Gateway in DB-less mode with the plugin mounted
+# straight from this folder (edit the Lua, then `make restart`).
+#
+#   make up      # or: docker compose up -d --wait
+#   make smoke   # HTTPie smoke test
+#   make down
+
+services:
+  kong:
+    image: kong/kong-gateway:${KONG_VERSION:-3.16}
+    container_name: kong-cafezinho
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PLUGINS: bundled,cafezinho
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_LOG_LEVEL: info
+    volumes:
+      # Colima only shares your home folder with its VM by default,
+      # so keep this repo somewhere under ~ (e.g. ~/Developer).
+      - ./kong/plugins/cafezinho:/usr/local/share/lua/5.1/kong/plugins/cafezinho:ro
+      - ./examples/kong.yml:/kong/declarative/kong.yml:ro
+    ports:
+      - "8000:8000"   # proxy
+      - "8001:8001"   # Admin API (read-only in DB-less mode)
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

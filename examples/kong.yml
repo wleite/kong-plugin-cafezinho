@@ -1,0 +1,25 @@
+# Declarative config for the local playground (DB-less).
+# The same file works with decK:  deck gateway sync examples/kong.yml
+_format_version: "3.0"
+
+services:
+  - name: httpbin
+    url: https://httpbin.konghq.com
+    routes:
+      # Default config: pt-BR greeting, served by Willian Leite, brew time on
+      - name: cafe
+        paths:
+          - /cafe
+        plugins:
+          - name: cafezinho
+
+      # English + teapot easter egg: send "X-Brew: coffee" to get a 418
+      - name: teapot
+        paths:
+          - /teapot
+        plugins:
+          - name: cafezinho
+            config:
+              language: en
+              header_name: X-Coffee
+              teapot_mode: true
