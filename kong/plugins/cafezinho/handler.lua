@@ -1,6 +1,6 @@
 -- handler.lua
 --
--- ☕ cafezinho: a small study plugin for Kong Gateway.
+-- cafezinho: a small study plugin for Kong Gateway.
 --
 -- What it does on every proxied request:
 --   access        -> remembers when the request reached this plugin and,

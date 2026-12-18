@@ -26,8 +26,8 @@ greetings.header = {
 }
 
 greetings.teapot = {
-  ["pt-BR"] = "Sou um bule de chá, não uma cafeteira. Procure outro lugar para o seu café! ☕",
-  ["en"]    = "I'm a teapot, not a coffee pot. Find somewhere else for your coffee! ☕",
+  ["pt-BR"] = "Sou um bule de chá, não uma cafeteira. Procure outro lugar para o seu café!",
+  ["en"]    = "I'm a teapot, not a coffee pot. Find somewhere else for your coffee!",
 }
 
 greetings.teapot_rfc = "https://www.rfc-editor.org/rfc/rfc2324#section-2.3.2"
