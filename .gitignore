@@ -1,0 +1,9 @@
+# Pongo / Kong test artifacts
+servroot/
+*.rock
+luacov.*.out
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
