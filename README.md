@@ -148,6 +148,21 @@ The playground uses `kong/kong-gateway:3.16` by default. Pick another version wi
 
 [Pongo](https://github.com/Kong/kong-pongo) is Kong's tool for testing plugins. It starts Kong and its dependencies in containers and runs the [busted](https://lunarmodules.github.io/busted/) specs in `spec/`.
 
+**Install Pongo** (there's no Homebrew formula; this is Kong's install script):
+
+```bash
+curl -Ls https://get.konghq.com/pongo | bash
+
+# the script installs to ~/.local/bin; add it to your PATH (zsh)
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+pongo help
+```
+
+> With Colima, the first `pongo run` builds a test image and starts Postgres. It's much faster (and less likely to fail) with more resources: `colima stop && colima start --cpu 4 --memory 6`.
+
+**Run the tests:**
+
 ```bash
 pongo run          # or: make test   (runs schema + integration tests)
 pongo lint         # or: make lint   (luacheck)
