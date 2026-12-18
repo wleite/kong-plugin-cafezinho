@@ -8,6 +8,9 @@ services:
     routes:
       # Default config: pt-BR greeting, served by Willian Leite, brew time on
       - name: cafe
+        # Explicit protocols: plain-HTTP requests to an https-only route get
+        # "426 Please use HTTPS protocol", so don't rely on the default.
+        protocols: [http, https]
         paths:
           - /cafe
         plugins:
@@ -15,6 +18,7 @@ services:
 
       # English + teapot easter egg: send "X-Brew: coffee" to get a 418
       - name: teapot
+        protocols: [http, https]
         paths:
           - /teapot
         plugins:

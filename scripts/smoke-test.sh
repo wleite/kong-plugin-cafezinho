@@ -25,7 +25,7 @@ check "cafezinho is in the list of enabled plugins" \
 
 step "GET /cafe/anything (default config, pt-BR)"
 H1="$(http --headers GET "$PROXY/cafe/anything")"
-echo "$H1" | grep -i '^x-cafezinho' | sed 's/^/    /'
+echo "$H1" | grep -iE '^HTTP/|^x-cafezinho' | sed 's/^/    /'
 check "status 200"                    grep -q 'HTTP/1.1 200' <<<"$H1"
 check "X-Cafezinho greeting present"  grep -qi '^X-Cafezinho: ' <<<"$H1"
 check "served by Willian Leite"       grep -qi '^X-Cafezinho-Served-By: Willian Leite' <<<"$H1"
@@ -33,7 +33,7 @@ check "brew time in ms"               grep -Eqi '^X-Cafezinho-Brew-Time-Ms: [0-9
 
 step "GET /teapot/anything (English, custom header X-Coffee)"
 H2="$(http --headers GET "$PROXY/teapot/anything")"
-echo "$H2" | grep -i '^x-coffee' | sed 's/^/    /'
+echo "$H2" | grep -iE '^HTTP/|^x-coffee' | sed 's/^/    /'
 check "status 200"                    grep -q 'HTTP/1.1 200' <<<"$H2"
 check "X-Coffee greeting present"     grep -qi '^X-Coffee: ' <<<"$H2"
 
